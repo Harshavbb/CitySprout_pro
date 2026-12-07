@@ -68,7 +68,7 @@ const SpaceAnalysis = () => {
       setLoading(true);
       setError("");
       const response = await axios.post(
-        \`\${API_URL}/api/farming/analyze\`,
+        `${API_URL}/api/farming/analyze`,
         formData
       );
       setAnalysisResult(response.data);
@@ -188,7 +188,7 @@ const SpaceAnalysis = () => {
               <Box sx={{ flex: 1, backgroundColor: "text.primary", borderRadius: "20px", p: { xs: 3, md: 4 }, display: "flex", flexDirection: "column", gap: 3 }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1, pb: 2, borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
                   <Typography variant="overline" sx={{ color: "secondary.main", letterSpacing: "2px", fontWeight: 600 }}>Diagnostic Complete</Typography>
-                  <Chip label={\`\${recommendations?.eligibleCount ?? 0} eligible crops\`} size="small" sx={{ backgroundColor: "rgba(131, 170, 70, 0.2)", color: "secondary.main", fontWeight: 600, border: "1px solid rgba(131, 170, 70, 0.3)" }} />
+                  <Chip label={`\${recommendations?.eligibleCount ?? 0} eligible crops`} size="small" sx={{ backgroundColor: "rgba(131, 170, 70, 0.2)", color: "secondary.main", fontWeight: 600, border: "1px solid rgba(131, 170, 70, 0.3)" }} />
                 </Box>
 
                 <Box>
@@ -224,7 +224,7 @@ const SpaceAnalysis = () => {
                     <Box key={crop.cropId || crop.crop || idx} sx={{ mb: 2, p: 2, borderRadius: "12px", backgroundColor: "rgba(255,255,255,0.08)" }}>
                       <Box sx={{ display: "flex", justifyContent: "space-between", gap: 1, alignItems: "center", mb: 1 }}>
                         <Typography sx={{ color: "#FFFFFF", fontWeight: 600 }}>{crop.crop}</Typography>
-                        <Chip label={\`\${crop.matchScore ?? crop.score ?? 0}% match\`} size="small" sx={{ backgroundColor: "rgba(131,170,70,0.2)", color: "secondary.main" }} />
+                        <Chip label={`${crop.matchScore ?? crop.score ?? 0}% match`} size="small" sx={{ backgroundColor: "rgba(131,170,70,0.2)", color: "secondary.main" }} />
                       </Box>
                       <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.65)" }}>
                         {crop.recommendationConfidence || crop.confidence || "Confidence unavailable"} confidence · {crop.evidenceCoverage ?? 0}% evidence coverage
