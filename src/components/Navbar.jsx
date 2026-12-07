@@ -5,17 +5,18 @@ import CottageOutlinedIcon from "@mui/icons-material/CottageOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import EngineeringOutlinedIcon from "@mui/icons-material/EngineeringOutlined";
+import YardOutlinedIcon from "@mui/icons-material/YardOutlined";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import { styled } from "@mui/system";
-import logo from "../assets/final_logo.png"; 
+import logo from "../assets/final_logo.png";
 
 const NavbarContainer = styled(AppBar)(({ theme }) => ({
-  background: "rgba(246, 247, 242, 0.85)", 
+  background: "rgba(246, 247, 242, 0.85)",
   backdropFilter: "blur(16px)",
-  boxShadow: "none", 
-  borderBottom: "1px solid #E5E8DF", 
+  boxShadow: "none",
+  borderBottom: "1px solid #E5E8DF",
   color: theme.palette.text.primary,
 }));
 
@@ -24,21 +25,18 @@ const Navbar = () => {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleDrawerToggle = () => {
-    setMobileOpen(!mobileOpen);
-  };
+  const handleDrawerToggle = () => setMobileOpen(!mobileOpen);
 
   const navItems = [
     { title: "Home", icon: <CottageOutlinedIcon sx={{ fontSize: 18 }} />, path: "/" },
     { title: "About", icon: <InfoOutlinedIcon sx={{ fontSize: 18 }} />, path: "/about" },
     { title: "Blog", icon: <MenuBookOutlinedIcon sx={{ fontSize: 18 }} />, path: "/blog" },
     { title: "Services", icon: <EngineeringOutlinedIcon sx={{ fontSize: 18 }} />, path: "/services" },
+    { title: "Analyze", icon: <YardOutlinedIcon sx={{ fontSize: 18 }} />, path: "/analyze" },
   ];
 
-  // The premium mobile slide-out menu
   const drawerContent = (
     <Box sx={{ width: 280, height: "100%", backgroundColor: "background.default", display: "flex", flexDirection: "column" }}>
-      {/* Mobile Drawer Header */}
       <Box sx={{ p: 3, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Box sx={{ display: "flex", alignItems: "center" }}>
           <img src={logo} alt="CitySprout Logo" style={{ height: 32, marginRight: 8 }} />
@@ -47,8 +45,6 @@ const Navbar = () => {
           <CloseIcon />
         </IconButton>
       </Box>
-
-      {/* Mobile Navigation Links */}
       <List sx={{ px: 2, flexGrow: 1 }}>
         {navItems.map((item) => {
           const isActive = location.pathname === item.path;
@@ -67,21 +63,19 @@ const Navbar = () => {
                 <ListItemIcon sx={{ color: isActive ? "text.primary" : "text.secondary", minWidth: 40 }}>
                   {item.icon}
                 </ListItemIcon>
-                <ListItemText 
-                  primary={item.title} 
-                  primaryTypographyProps={{ 
-                    fontWeight: isActive ? 600 : 500, 
+                <ListItemText
+                  primary={item.title}
+                  primaryTypographyProps={{
+                    fontWeight: isActive ? 600 : 500,
                     color: isActive ? "text.primary" : "text.secondary",
-                    fontFamily: "'Poppins', sans-serif"
-                  }} 
+                    fontFamily: "'Poppins', sans-serif",
+                  }}
                 />
               </ListItemButton>
             </ListItem>
           );
         })}
       </List>
-
-      {/* Mobile Profile CTA pinned to the bottom */}
       <Box sx={{ p: 3 }}>
         <Button
           fullWidth
@@ -107,22 +101,12 @@ const Navbar = () => {
     <NavbarContainer position="fixed">
       <Container maxWidth="lg">
         <Toolbar disableGutters sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", py: 0.5 }}>
-          
-          {/* Logo and Brand Name (Always visible) */}
-          <Box 
-            sx={{ display: "flex", alignItems: "center", cursor: "pointer" }} 
-            onClick={() => navigate("/")}
-          >
+          <Box sx={{ display: "flex", alignItems: "center", cursor: "pointer" }} onClick={() => navigate("/")}>
             <img src={logo} alt="CitySprout Logo" style={{ height: 40, marginRight: 12 }} />
-            <Typography
-              variant="h5"
-              sx={{ color: "text.primary", fontWeight: 600, fontFamily: "'Poppins', sans-serif", letterSpacing: "-0.03em" }}
-            >
+            <Typography variant="h5" sx={{ color: "text.primary", fontWeight: 600, fontFamily: "'Poppins', sans-serif", letterSpacing: "-0.03em" }}>
               CitySprout
             </Typography>
           </Box>
-
-          {/* Desktop Center: Editorial Pill Navigation */}
           <Box sx={{ display: { xs: "none", md: "flex" }, gap: 1 }}>
             {navItems.map((item) => {
               const isActive = location.pathname === item.path;
@@ -143,11 +127,7 @@ const Navbar = () => {
                     borderColor: isActive ? "#E5E8DF" : "transparent",
                     backgroundColor: isActive ? "#FFFFFF" : "transparent",
                     transition: "all 0.3s ease",
-                    "&:hover": { 
-                      color: "text.primary",
-                      backgroundColor: "#FFFFFF",
-                      borderColor: "#E5E8DF",
-                    } 
+                    "&:hover": { color: "text.primary", backgroundColor: "#FFFFFF", borderColor: "#E5E8DF" },
                   }}
                 >
                   {item.title}
@@ -155,11 +135,7 @@ const Navbar = () => {
               );
             })}
           </Box>
-
-          {/* Right Area: Profile CTA (Desktop) & Hamburger Menu (Mobile) */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-            
-            {/* The Anchor CTA (Hidden on Mobile) */}
             <Button
               variant="contained"
               onClick={() => navigate("/profile")}
@@ -173,30 +149,22 @@ const Navbar = () => {
                 py: 1,
                 borderRadius: "50px",
                 boxShadow: "none",
-                "&:hover": { backgroundColor: "action.hover", boxShadow: "none" }
+                "&:hover": { backgroundColor: "action.hover", boxShadow: "none" },
               }}
             >
               Profile
             </Button>
-
-            {/* Mobile Hamburger Menu Icon */}
-            <IconButton 
-              onClick={handleDrawerToggle}
-              sx={{ display: { xs: "flex", md: "none" }, color: "text.primary" }}
-            >
+            <IconButton onClick={handleDrawerToggle} sx={{ display: { xs: "flex", md: "none" }, color: "text.primary" }}>
               <MenuIcon fontSize="large" />
             </IconButton>
-            
           </Box>
         </Toolbar>
       </Container>
-
-      {/* The Slide-Out Drawer */}
       <Drawer
         anchor="right"
         open={mobileOpen}
         onClose={handleDrawerToggle}
-        ModalProps={{ keepMounted: true }} // Better open performance on mobile
+        ModalProps={{ keepMounted: true }}
         sx={{
           display: { xs: "block", md: "none" },
           "& .MuiDrawer-paper": { boxSizing: "border-box", borderLeft: "1px solid #E5E8DF" },
