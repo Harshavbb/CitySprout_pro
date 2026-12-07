@@ -11,17 +11,18 @@ import Footer from "./components/Footer";
 import Signup from "./Signup";
 import Login from "./Login";
 import Profile from "./components/Profile";
-import Blog from "./Blog"; 
-import Services from "./Services"; 
-import About from "./About"; 
+import Blog from "./Blog";
+import Services from "./Services";
+import About from "./About";
+import SpaceAnalysis from "./SpaceAnalysis";
 
 const theme = createTheme({
   typography: {
     fontFamily: "'Poppins', sans-serif",
-    h2: { fontWeight: 500, letterSpacing: "-0.03em", color: "#182a0c" }, // Editorial, tight headings
+    h2: { fontWeight: 500, letterSpacing: "-0.03em", color: "#182a0c" },
     h4: { fontWeight: 500, letterSpacing: "-0.02em", color: "#182a0c" },
     h6: { fontWeight: 600, color: "#182a0c" },
-    body1: { color: "#5a7442", lineHeight: 1.7 }, // Breathable body text
+    body1: { color: "#5a7442", lineHeight: 1.7 },
     body2: { color: "#5a7442", lineHeight: 1.6 },
     button: { textTransform: "none", fontWeight: 500, letterSpacing: "0.5px" },
   },
@@ -33,38 +34,27 @@ const theme = createTheme({
     warning: { main: "#738b5d" },
     info: { main: "#a9c5dc" },
     action: { hover: "#77923a", selected: "#294710" },
-    background: {
-      default: "#F6F7F2", // Luxe, warm off-white canvas
-      paper: "#FFFFFF",
-    },
+    background: { default: "#F6F7F2", paper: "#FFFFFF" },
   },
-  shape: {
-    borderRadius: 20, // Softer, more modern corners for large elements
-  },
+  shape: { borderRadius: 20 },
   components: {
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: "50px", // Pill-shaped buttons
+          borderRadius: "50px",
           boxShadow: "none",
           padding: "10px 28px",
-          "&:hover": {
-            boxShadow: "none",
-            backgroundColor: "#294710", // Using your selected action color
-          },
+          "&:hover": { boxShadow: "none", backgroundColor: "#294710" },
         },
         outlined: {
           borderWidth: "1.5px",
           "&:hover": { borderWidth: "1.5px" },
-        }
+        },
       },
     },
     MuiCard: {
       styleOverrides: {
-        root: {
-          boxShadow: "none", // Removing techy drop shadows
-          border: "1px solid #E5E8DF", // Crisp, editorial borders
-        },
+        root: { boxShadow: "none", border: "1px solid #E5E8DF" },
       },
     },
   },
@@ -75,14 +65,10 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Router>
-        {/* Main wrapper configured as a Flex column to push Footer down */}
         <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
           <Navbar />
-          
-          {/* Content Wrapper takes up available space (flexGrow: 1) */}
           <Box sx={{ paddingTop: "65px", flexGrow: 1 }}>
             <Routes>
-              {/* Home Route (Footer removed from here) */}
               <Route
                 path="/"
                 element={
@@ -100,12 +86,10 @@ function App() {
               <Route path="/signup" element={<Signup />} />
               <Route path="/login" element={<Login />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/analyze" element={<SpaceAnalysis />} />
             </Routes>
           </Box>
-          
-          {/* Footer moved outside the Routes so it renders globally */}
           <Footer />
-          
         </Box>
       </Router>
     </ThemeProvider>
